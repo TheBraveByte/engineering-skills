@@ -31,13 +31,13 @@ If a tool owns the version, do not edit the changelog, the version field or line
 |---|---|---|---|
 | `fix:` | patch | patch | commits are not read. The bump is the one written in the `.changeset/*.md` file, and the highest wins |
 | `feat:` | minor | minor | |
-| `perf:` | does not start a release by itself | patch | |
+| `perf:` | patch | patch | |
 | `docs:`, `chore:`, `test:` | no release, except where the language setup adds a type, such as `docs` for Java and Python | no release | |
-| `deps:` | starts a release, patch | no release | |
+| `deps:` | patch for Java and Python. Other language setups leave it out by default, although the project's README lists it | no release | |
 | Breaking, as a `BREAKING CHANGE:` footer | major | major | |
 | Breaking, as `feat!:` | major | **not recognised**, see below | |
 
-Sources: [release-please](https://github.com/googleapis/release-please), [semantic-release rules](https://github.com/semantic-release/commit-analyzer/blob/master/lib/default-release-rules.js), [changesets](https://github.com/changesets/changesets/blob/maintenance/v2/docs/detailed-explanation.md).
+Sources: [release-please](https://github.com/googleapis/release-please) and its [default types](https://github.com/googleapis/release-please/blob/main/src/util/filter-commits.ts), [semantic-release rules](https://github.com/semantic-release/commit-analyzer/blob/master/lib/default-release-rules.js), [changesets](https://github.com/changesets/changesets/blob/maintenance/v2/docs/detailed-explanation.md).
 
 **The `!` trap.** semantic-release uses the `angular` preset by default, and that preset's [header pattern](https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-angular/src/parser.js) has no place for `!`. A commit `feat!: drop v1 API` with no footer does not match, so it is not counted as breaking or even as a feature. Write the `BREAKING CHANGE:` footer in all cases. Both tools accept it.
 

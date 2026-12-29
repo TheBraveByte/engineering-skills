@@ -50,7 +50,7 @@ A CSS rule does not stop movement driven by JavaScript. Check the setting there 
 
 Start at the top and stop at the first row that works.
 
-GSAP needs to be cleaned up. A [context](https://gsap.com/docs/v3/GSAP/gsap.context()/) undoes only what this component created:
+GSAP needs to be cleaned up. A [context](https://gsap.com/docs/v3/GSAP/gsap.context%28%29/) undoes only what this component created:
 
 ```ts
 import gsap from 'gsap'

@@ -308,10 +308,10 @@ lasting behaviour.
 - [ ] 3.1 Write the one-off fill for existing ready holds; verify on a copy of production data that no ready hold lacks a
       deadline afterwards and that a second run changes nothing
 - [ ] 3.2 Rehearse the migration plan in the test environment; verify one hold from becoming ready to being reassigned
+- [ ] 3.3 Switch the sweep on in production after release approval; verify that an overdue hold expires within one hour
 
 ## Workflow follow-up
 
-- Switch the sweep on in production after release approval.
 - Archive the change once expiry has run in production.
 ```
 

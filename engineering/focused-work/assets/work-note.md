@@ -3,6 +3,7 @@
 - Result: <what will be true when finished>
 - Check: <command or observation that shows it>
 - Boundary: <what will not be touched>
+- Unknown: <what you need to learn to be confident>
 - Riskiest assumption: <and the smallest test of it>
 
 ## Next action

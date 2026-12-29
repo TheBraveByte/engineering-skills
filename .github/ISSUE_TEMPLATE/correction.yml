@@ -1,0 +1,29 @@
+name: Correction
+description: Something is wrong, outdated or unclear
+labels: [bug]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: The path, with a line number if you can.
+      placeholder: engineering/debugging/SKILL.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How you know
+      description: A source, or the command you ran and its output. Remove private details first.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording

@@ -3,7 +3,7 @@
 ## New project
 
 ```bash
-bun create vite my-app --template vue-ts
+bun create vite my-app --template vue-ts --no-interactive
 cd my-app
 bun install
 bun add vue-router

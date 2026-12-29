@@ -39,7 +39,7 @@ The concepts page shows an older proposal shape (Intent, Scope, Approach). Follo
 schema. Mark breaking changes with **BREAKING** in the proposal.
 
 Only `- [ ]` and `- [x]` are progress. `- [~]` and `- [-]` count as unfinished, and a plain bullet is not tracked.
-Work that can only happen after archive goes in a final `## Workflow follow-up` section as plain bullets.
+Archiving, and work that can only happen after it, goes in a final `## Workflow follow-up` section as plain bullets.
 
 ## Main spec
 

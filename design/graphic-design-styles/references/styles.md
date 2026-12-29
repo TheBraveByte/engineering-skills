@@ -184,7 +184,7 @@ early-web gradients. Cheerful and slightly naive.
 lime, hot pink. **Texture** Plastic, chrome, star sparkles, low-res gradients.
 
 **Works for** fashion, music, consumer app launches aimed young.
-**Fails when** the audience did not live through it or the brand needs to seem stable.
+**Fails when** the audience does not recognise the references, or the brand needs to seem stable.
 **The tell** The optimism. Y2K was pre-cynicism. Ironic Y2K reads as a costume.
 
 ## 14. Swiss design
@@ -271,7 +271,8 @@ contrast between them, high contrast to the text. **Motion** Slow drift.
 **Fails when** everything else in the category has already done it - which is now the
 case. Aurora is the current default, which means choosing it is choosing to look like
 everyone.
-**The tell** Text contrast over the gradient's lightest point, and a gradient with an
+**The tell** Text contrast at the gradient's worst point: the lightest under light text, the
+darkest under dark text. Also a gradient with an
 actual colour story rather than purple to blue.
 
 ## 20. Handwritten

@@ -42,7 +42,7 @@ Ticket: "A member can reserve a book that is on loan. They are told by email whe
 | A book on loan can be reserved | Met | `reservations.py:30`, `test_reserve_on_loan` |
 | A book on the shelf cannot be reserved | Not stated | The code allows it. Question for the ticket owner |
 | Email is sent on return | Partly met | Sent from the desk route, `returns.py:52`. The self-service kiosk uses `kiosk.py:88`, which does not send it |
-| At most 5 active reservations | Missing | `reservations.py:34` counts cancelled reservations as well |
+| At most 5 active reservations | Partly met | `reservations.py:34` counts cancelled reservations as well |
 
 Findings:
 

@@ -56,6 +56,9 @@ merge_base=$(g merge-base "$base_sha" "$head_sha") ||
 # Ignore any personal diff settings, so every reviewer sees the same thing.
 d() { g diff --no-ext-diff --no-textconv --no-color --find-renames "$@"; }
 
+# The listings below read from <(...), which hides a failure of git. Find out now.
+d --numstat "$merge_base" "$head_sha" >/dev/null || die "git could not read the whole change" 1
+
 # Print a path. Names with control characters are quoted, so a strange name can
 # neither break the listing nor send escape codes to the terminal.
 show() {

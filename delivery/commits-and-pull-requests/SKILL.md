@@ -23,10 +23,11 @@ If you are on the default branch, create a branch first.
 
 ## Write the message
 
-- First line: what the commit does, as an instruction, about 50 characters, no full stop. This is also what [Git's own guidance](https://git-scm.com/docs/git-commit#_discussion) suggests.
+- First line: what the commit does, as an instruction, about 50 characters, no full stop. [Git's documentation](https://git-scm.com/docs/git-commit#_discussion) suggests the length. The rest is common convention.
 - Use a prefix such as `fix:` or `feat(search):` only if the log does. Where a release tool reads messages, the prefix decides the version, so choose it with care ([Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)).
 - Add a body when the reason is not visible in the diff: the problem, why this solution, what you rejected. Leave out a list of files.
 - Add only trailers the repository asks for.
+
 | Poor | Why | Better |
 |---|---|---|
 | `fix bug` | which one? | `Stop charging twice when checkout is retried` |

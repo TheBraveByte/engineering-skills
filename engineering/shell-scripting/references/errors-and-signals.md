@@ -97,7 +97,7 @@ Why resend the signal: if you `exit 1` on Ctrl-C, a loop that calls your script 
 
 Details that cause bugs:
 
-- Record a file's name in a variable that `cleanup` can see, before or as you create it. A `local` variable in a function is easy to forget. The first version of the starter script had this fault, and only the interruption test showed it.
+- Record a file's name in a variable that `cleanup` can see, before or as you create it. A `local` variable in a function is easy to forget.
 - Use single quotes: `trap 'rm -f -- "$tmp"' EXIT`. Double quotes expand `$tmp` when the trap is set, usually while it is still empty.
 - A second `trap ... EXIT` replaces the first. Keep one `cleanup` function.
 - A signal that was ignored when the script started cannot be trapped, for example SIGINT in a job started with `&` from another script.

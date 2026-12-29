@@ -112,7 +112,7 @@ process_item() {
 }
 
 main() {
-  local into='' file failed=0
+  local into='' file failed=0 seen=/
 
   while [ "$#" -gt 0 ]; do
     case $1 in
@@ -137,6 +137,11 @@ main() {
   work_dir=$(mktemp -d "${TMPDIR:-/tmp}/$prog.XXXXXX") || die "cannot create a temporary directory"
 
   # "$@" keeps each argument whole, spaces, line breaks and all.
+  # Two files with one name would overwrite each other. Find out before copying.
+  for file in "$@"; do
+    case $seen in *"/${file##*/}/"*) usage_error "two files are called ${file##*/}" ;; esac
+    seen=$seen${file##*/}/
+  done
   for file in "$@"; do
     if ! process_item "$file" "$into"; then
       failed=$((failed + 1)) # not ((failed++)): that returns 1 when it starts at 0

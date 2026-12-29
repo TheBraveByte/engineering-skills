@@ -39,6 +39,7 @@ Read the change and the test results yourself. A description written before the 
 | Risk | What could go wrong, for whom, how you would notice | It says "low risk" with no reason |
 | Rollback | Who does what, how long it takes, what cannot be undone | It says "we can revert" |
 | What this does not do | Nearby problems that remain | It is missing |
+| What we do not know yet | Open questions, who will answer, by when | It is empty with no reason given |
 
 **Evidence.** Label each item as tested, observed in use, or expected. Report failures and gaps with the same prominence as successes. "Not tested on older tablets" may be the line that decides it.
 

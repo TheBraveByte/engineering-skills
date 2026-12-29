@@ -35,7 +35,7 @@ Compare against the merge base, not the tip of the target branch. Otherwise work
 - **Your own change.** Commit first, then review the commit. Check `git status` for files you forgot to add and `git log "$base..$head"` for commits that belong to other work.
 - **Already merged.** The merge base with the target is now the change itself, so the diff is empty. For a merge commit `M`, use `git diff M^1...M^2`. For a squashed commit, use `git show`.
 
-[scripts/change-scope.sh](scripts/change-scope.sh) prints the resolved commits, the size without generated files, and the areas each file may need. It only reads the repository: `scripts/change-scope.sh -C <repository> origin/main <commit>`.
+[scripts/change-scope.sh](scripts/change-scope.sh) prints the resolved commits, the size without generated files, and the areas each file may need. It only reads the repository. From this skill's folder: `scripts/change-scope.sh -C <repository> origin/main <commit>`.
 
 ## 2. Work out what the change should do
 

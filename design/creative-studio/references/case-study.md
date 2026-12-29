@@ -32,7 +32,7 @@ Result         What it does now, measured only if you measured it
 
 ## Length
 
-Aim for a few minutes of reading. Beyond that it is a process document. `resume-writing` covers how to refer to it in an application.
+Aim for a few minutes of reading. Beyond that it is a process document. In an application, link to it and say in one line what you did.
 
 ## Check it
 

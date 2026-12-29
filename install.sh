@@ -9,12 +9,13 @@ usage() {
   cat <<'EOF'
 Usage: install.sh [options] --into DIRECTORY
 
-Link every skill into DIRECTORY, which is created if it is missing.
+Link every skill into DIRECTORY, which is created if it is missing. With --domain
+or --only, link just the skills you name; the two add together.
 
 Options:
   --into DIRECTORY  where to put the skills (required)
-  --domain NAME     only the skills in this folder, such as design; repeatable
-  --only NAME       this skill only; can be given more than once
+  --domain NAME     every skill in this folder, such as design; repeatable
+  --only NAME       this skill; repeatable
   --copy            copy the folders instead of linking them
   --uninstall       remove the links that point to this repository; do this
                     before you move or delete the repository
@@ -31,7 +32,9 @@ EOF
 log() { printf 'install: %s\n' "$*" >&2; }
 usage_error() { log "error: $*"; log "run with --help for usage"; exit 2; }
 
+unset CDPATH # otherwise cd can print a path or go elsewhere
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+[ -f "$root/docs/skill-index.md" ] || usage_error "run the install.sh inside the repository, not a link to it"
 into='' copy=false uninstall=false dry_run=false
 names=() domains=()
 
@@ -73,6 +76,7 @@ case $into in
   *) into=./$into ;; # a leading dash is then not read as an option
 esac
 
+if [ "$uninstall" = true ] && [ ! -d "$into" ]; then usage_error "no such directory: $into"; fi
 if [ "${#domains[@]}" -gt 0 ]; then
   for domain in "${domains[@]}"; do
     case $domain in '' | .* | */*) usage_error "not a domain name: $domain" ;; esac
@@ -122,8 +126,10 @@ if [ "$uninstall" = false ] && [ ! -d "$into" ]; then
   run mkdir -p -- "$into"
 fi
 
-done_count=0 skipped=0
+done_count=0 skipped=0 seen=/
 for name in "${names[@]}"; do
+  case $seen in *"/$name/"*) continue ;; esac # named twice
+  seen=$seen$name/
   target=$into/$name
 
   if [ "$uninstall" = true ]; then
@@ -149,7 +155,13 @@ for name in "${names[@]}"; do
     skipped=$((skipped + 1))
     continue
   elif [ "$copy" = true ]; then
-    run cp -R -- "$source" "$target"
+    # Copy under another name first, so that a failure cannot leave half a skill.
+    partial=$into/.$name.partial.$$
+    if ! run cp -R -- "$source" "$partial" || ! run mv -- "$partial" "$target"; then
+      rm -rf -- "$partial"
+      log "error: could not copy $name"
+      exit 1
+    fi
   else
     run ln -s -- "$source" "$target"
   fi

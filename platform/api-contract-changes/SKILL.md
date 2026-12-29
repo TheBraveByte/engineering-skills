@@ -85,7 +85,7 @@ Run the comparison against the released contract, in continuous integration:
 ```bash
 # Protobuf
 buf lint
-buf breaking --against '.git#branch=main'
+buf breaking --against '.git#tag=v1.8.0'   # your last release; fetch tags first in CI
 
 # OpenAPI, for example with oasdiff
 oasdiff breaking --fail-on ERR released/openapi.yaml openapi.yaml

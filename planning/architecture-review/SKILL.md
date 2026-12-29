@@ -93,7 +93,7 @@ Start with the conclusion: ready to build, ready after the listed changes, or no
 
 ## Worked example
 
-Proposal: a clinic's booking service will send appointment reminders. When a booking is saved, the web request calls the text message provider, then commits.
+Proposal: a clinic's booking service will send appointment reminders. When a booking is saved, the web request calls the text message provider, then commits. It also adds a message broker for future notifications.
 
 | Point | Verdict | Evidence |
 |---|---|---|

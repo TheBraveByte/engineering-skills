@@ -3,6 +3,7 @@
 # Set REQUIRE_SHELLCHECK=1 to fail when ShellCheck is missing.
 set -uo pipefail
 
+unset CDPATH
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 1
 failed=0
 problem() { printf 'FAIL  %s\n' "$*"; failed=1; }

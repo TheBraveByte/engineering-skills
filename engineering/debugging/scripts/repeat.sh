@@ -11,7 +11,7 @@ Runs COMMAND repeatedly and counts the runs that exit with a non-zero status.
   -n RUNS   number of runs (default 20)
   -x        stop at the first failure
   -o FILE   save the output of the first failing run to FILE (overwritten)
-  -h        show this help
+  -h, --help  show this help
 
 Exit status: 0 if every run passed, 1 if any run failed, 2 for wrong usage.
 
@@ -22,6 +22,8 @@ EOF
 runs=20
 stop_early=0
 save_to=""
+
+[ "${1:-}" != --help ] || { usage; exit 0; }
 
 while getopts ":n:xo:h" opt; do
   case "$opt" in

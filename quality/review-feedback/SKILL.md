@@ -125,6 +125,8 @@ Repeated automated rounds should shrink. Stop when a round brings only preferenc
 
 ## 7. Wait for the checks
 
+Run this from your project, giving the full path to the script in this skill's folder:
+
 ```sh
 scripts/wait-for-checks.sh --head "$(git rev-parse HEAD)" 123
 ```

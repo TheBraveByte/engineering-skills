@@ -66,7 +66,7 @@ git restore --source=big-branch -- .                         # the rest, add, co
 git diff --quiet big-branch layer-2 && echo "nothing lost"
 ~~~
 
-This is exact only if `big-branch` is up to date with `main`. Files deleted in `big-branch` need `git rm`; the last line shows whether you missed one.
+This is exact only if `big-branch` is up to date with `main`. `git restore` also removes tracked files that `big-branch` deleted, so stage with `git add -A`. The last line shows whether anything is missing.
 
 ## Before you rewrite: mark the old tips
 
@@ -151,8 +151,14 @@ Do not skip step 1. Step 3 keeps your files as they are, so a late fix in layer 
 ## Check the stack
 
 ~~~bash
+# While the bottom layer is still open
 git merge-base --is-ancestor isbn-field isbn-lookup && echo linked
 git log --oneline isbn-field..isbn-lookup             # only layer 2
+git range-diff restack/isbn-field..restack/isbn-search isbn-field..isbn-search
+
+# After the bottom layer was merged and you rebased
+git merge-base --is-ancestor isbn-lookup isbn-search && echo linked
+git log --oneline origin/main..isbn-lookup            # only layer 2
 git range-diff restack/isbn-field..restack/isbn-search origin/main..isbn-search
 ~~~
 
@@ -190,4 +196,4 @@ The conflict named a commit from layer 1. That is the sign to stop and use `--on
 
 ## Tooling
 
-You need none for two or three layers. For more, [gh-stack](https://github.com/github/gh-stack) is GitHub's MIT-licensed extension for its command line tool. It creates, rebases and pushes the branches and links the pull requests. The repository must have stacked pull requests enabled. GitHub then [rebases the remaining branches when the bottom one is merged](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs), so fetch before you repair anything by hand.
+You need none for two or three layers. For more, [gh-stack](https://github.com/github/gh-stack) is GitHub's MIT-licensed extension for its command line tool. It creates, rebases and pushes the branches and links the pull requests. Check its README for what your repository needs first. GitHub [rebases the remaining branches when the bottom one is merged](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs), so fetch before you repair anything by hand.

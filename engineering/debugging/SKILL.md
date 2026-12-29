@@ -46,7 +46,8 @@ steps while the failure remains. What cannot be removed is a clue.
 
 If it will not reproduce, compare environments: version, configuration, data, time, load, order of events. For
 intermittent failures, measure how often it fails before changing anything.
-[scripts/repeat.sh](scripts/repeat.sh) runs a command many times and counts. See
+[scripts/repeat.sh](scripts/repeat.sh) runs a command many times and counts. Run it
+from your project, using its full path. See
 [references/hard-cases.md](references/hard-cases.md).
 
 ### 3. Observe before explaining

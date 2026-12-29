@@ -1,6 +1,8 @@
 # skills
 
-A collection of 42 written methods, called skills, for software engineering, design and writing, sorted by domain. Each one explains when to use it, the steps, the reasons behind them, a worked example, common failures and how to check the result.
+[![check](https://github.com/TheBraveByte/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/TheBraveByte/skills/actions/workflows/check.yml)
+
+A collection of 42 written methods, called skills, for software engineering, design and writing, sorted by domain. Each one explains when to use it, the steps and the reasons behind them. Most include a worked example, common failures and a way to check the result.
 
 Claims are linked to their sources, and the skills say where the evidence is weak.
 

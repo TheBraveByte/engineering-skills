@@ -28,7 +28,7 @@ The standard belongs to OWASP and is published under [CC BY-SA 4.0](https://crea
 
 ## Input and output
 
-- [ ] Input is checked on the server for type, length, range and consistency between fields (v5.0.0-2.2.1 and 2.2.2).
+- [ ] Input is checked on the server for type, length, range and consistency between fields (v5.0.0-2.2.1 to 2.2.3).
 - [ ] Database queries use parameters (v5.0.0-1.2.4). Names that cannot be parameters, such as sort columns, come from a fixed list.
 - [ ] Operating system commands are avoided, or take an argument list and never a joined string (v5.0.0-1.2.5).
 - [ ] Output is encoded for its context: HTML, attribute, script, address (v5.0.0-1.2.1 to 1.2.3). User-supplied HTML goes through a maintained sanitising library (v5.0.0-1.3.1).

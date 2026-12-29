@@ -2,6 +2,7 @@
 # Tests install.sh in a temporary folder. Changes nothing else.
 set -uo pipefail
 
+unset CDPATH
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 work=$(mktemp -d "${TMPDIR:-/tmp}/test-install.XXXXXX") || exit 1
 trap 'rm -rf -- "$work"' EXIT
@@ -66,5 +67,29 @@ check "copying one skill succeeds" status_is 0 --copy --only prove --into "$work
 check "the copy is a real folder" [ ! -L "$work/copies/prove" ]
 check "uninstalling leaves copies alone" status_is 0 --uninstall --into "$work/copies"
 check "the copy is still there" [ -f "$work/copies/prove/SKILL.md" ]
+
+check "uninstalling from a missing folder is wrong usage" status_is 2 --uninstall --into "$work/nowhere"
+
+check "a skill named twice is installed once" status_is 0 --copy --domain quality --only prove --into "$work/twice"
+check "every skill in that domain is there" [ "$(count "$work/twice")" = "$(count "$root/quality")" ]
+export CDPATH=/tmp:.
+check "CDPATH does not confuse it" status_is 0 --only prove --into "$work/cdpath"
+unset CDPATH
+
+# A copy that fails halfway: cp is replaced by one that stops early.
+mkdir "$work/bin"
+cat >"$work/bin/cp" <<'EOF'
+#!/bin/sh
+for last; do :; done
+mkdir -p "$last"
+exit 1
+EOF
+chmod +x "$work/bin/cp"
+old_path=$PATH
+PATH=$work/bin:$PATH
+check "a failed copy is reported" status_is 1 --copy --only prove --into "$work/partial"
+PATH=$old_path
+check "a failed copy leaves nothing behind" [ "$(count "$work/partial")" = 0 ]
+check "and the next run repairs it" status_is 0 --copy --only prove --into "$work/partial"
 
 exit "$failed"

@@ -1,0 +1,21 @@
+name: New skill
+description: Suggest a method that is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: Which task would it help with?
+      description: Describe a real situation, without private details.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Which existing skill is closest, and why is it not enough?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources or experience it would rest on

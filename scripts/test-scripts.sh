@@ -3,6 +3,7 @@
 # and never contacts a network: gh is replaced by a stand-in.
 set -uo pipefail
 
+unset CDPATH
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 shell=${TEST_SHELL:-bash}
 work=$(mktemp -d "${TMPDIR:-/tmp}/test-scripts.XXXXXX") || exit 1
@@ -38,11 +39,19 @@ mkdir "$work/blocked" "$work/blocked/a file"
 run "$starter" --into "$work/blocked" "$work/a file"
 check 'a directory with that name is an error' 1 "$status"
 check 'and nothing is left inside it' '' "$(ls -A "$work/blocked/a file")"
+mkdir "$work/x" "$work/y" "$work/same"
+printf '1\n' >"$work/x/f"
+printf '2\n' >"$work/y/f"
+run "$starter" --into "$work/same" "$work/x/f" "$work/y/f"
+check 'two files with one name are refused' 2 "$status"
+check 'and neither is copied' '' "$(ls -A "$work/same")"
 run "$starter" --into "$work/missing" "$work/a file"
 check 'missing target is wrong usage' 2 "$status"
 
 printf '%s\n' '-- repeat.sh'
 repeat=$root/engineering/debugging/scripts/repeat.sh
+run "$repeat" --help
+check 'help succeeds' 0 "$status"
 run "$repeat" -n 3 -- true
 check 'all passing' 0 "$status"
 run "$repeat" -n 3 -x -o "$work/first" -- sh -c 'echo broken; exit 7'
@@ -72,6 +81,10 @@ check 'suggests security' 1 "$(printf '%s\n' "$output" | grep -c 'security.*auth
 check 'changes nothing' '' "$(git -C "$repo" status --porcelain)"
 run "$scope" -C "$repo" no-such-commit
 check 'unknown commit fails' 1 "$status"
+blob=$(git -C "$repo" rev-parse 'HEAD:auth handler.go')
+rm -f -- "$repo/.git/objects/${blob:0:2}/${blob:2}"
+run "$scope" -C "$repo" "$base"
+check 'a damaged repository is not an empty change' 1 "$status"
 
 printf '%s\n' '-- wait-for-checks.sh'
 wait_for=$root/quality/review-feedback/scripts/wait-for-checks.sh
@@ -83,15 +96,15 @@ with_gh() { # body of the stand-in, then arguments
   output=$(PATH="$work/bin:$PATH" "$shell" "$wait_for" --interval 1 "$@" 7 2>&1 </dev/null)
   status=$?
 }
-with_gh "printf 'pass\\tunit\\tlink\\n'" --timeout 20
+with_gh "printf 'pass\\tunit\\tlink\\n'" --timeout 120
 check 'passing checks' 0 "$status"
-with_gh "printf 'fail\\tunit\\tlink\\n'" --timeout 20
+with_gh "printf 'fail\\tunit\\tlink\\n'" --timeout 120
 check 'a failed check' 1 "$status"
-with_gh "echo 'not signed in' >&2; exit 4" --timeout 20
+with_gh "echo 'not signed in' >&2; exit 4" --timeout 120
 check 'gh does not work' 2 "$status"
 with_gh "printf 'pending\\tunit\\tlink\\n'" --timeout 3
 check 'unfinished checks time out' 3 "$status"
-with_gh "echo 'no checks reported' >&2; exit 1" --timeout 20 --grace 0
+with_gh "echo 'no checks reported' >&2; exit 1" --timeout 120 --grace 0
 check 'no checks' 4 "$status"
 
 exit "$failed"

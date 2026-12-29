@@ -34,12 +34,13 @@ Uncommitted changes and unpushed commits belong to somebody. Leave them where th
 
 | Situation | Do |
 |---|---|
+| `git log --oneline origin/main..main` prints anything | stop. Local `main` has commits the remote does not. Show them and ask |
 | The default branch is checked out | `git merge --ff-only origin/main` |
 | Another branch is checked out | `git fetch origin main:main`, which leaves your files alone |
-| Either is refused as not a fast-forward | stop. Local `main` has commits the remote does not. Show `git log --oneline origin/main..main` and ask |
+| Either is refused as not a fast-forward | stop, show both sides and ask |
 | Uncommitted changes block the merge | leave it, report it |
 
-Both commands only move forward, so they cannot create a merge commit or drop one. Do not use `git reset --hard origin/main` to end a disagreement.
+Run the log first: `git merge --ff-only` reports success when `main` is only ahead, so it does not warn you. Both update commands only move forward, so they cannot create a merge commit or drop one. Do not use `git reset --hard origin/main` to end a disagreement.
 
 Leave feature branches alone. Rebasing somebody's branch is a separate decision.
 

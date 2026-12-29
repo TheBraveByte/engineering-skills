@@ -1,5 +1,7 @@
 # Contributing
 
+By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+
 ## Before you start
 
 - **A correction:** open a pull request. Include the source, or the case that fails.
@@ -46,7 +48,7 @@ No names, email addresses, employers, clients, internal project names, credentia
 
 ## Scripts
 
-Scripts must support bash 3.2, explain themselves with `--help`, and offer a dry run or ask before they change or delete anything. Test normal use, unusual file names, a failure and a second run.
+Scripts inside a skill must support bash 3.2, explain themselves with `--help`, and offer a dry run or ask before they change or delete anything. Test normal use, unusual file names, a failure and a second run.
 
 ## Check your change
 

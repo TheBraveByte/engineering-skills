@@ -66,7 +66,7 @@ Keep writing both while reading the new shape. That is what lets you roll back t
 | `ADD COLUMN ... DEFAULT gen_random_uuid()` | Add it without a default, set the default, backfill | A volatile default rewrites the table |
 | `ALTER COLUMN ... TYPE bigint` | A new column with expand and contract | The type change rewrites the table |
 
-Brief statements still wait for their lock, and [everything arriving later waits behind them](https://www.postgresql.org/docs/current/explicit-locking.html). Set a short timeout and retry:
+Brief statements still wait for their lock, and [everything arriving later waits behind them](https://github.com/postgres/postgres/blob/master/src/backend/storage/lmgr/README). Set a short timeout and retry:
 
 ```sql
 BEGIN;

@@ -11,7 +11,7 @@ Read in this order. The first group can lose data. ShellCheck codes link to its 
 | `grep x f \| sed ... >f` | the file is emptied while it is being read | [SC2094](https://www.shellcheck.net/wiki/SC2094) |
 | `$dry_run && echo ... \|\| rm` | if `echo` fails, `rm` runs | [SC2015](https://www.shellcheck.net/wiki/SC2015) |
 | `rm *` | a file called `-f` becomes an option; write `./*` | [SC2035](https://www.shellcheck.net/wiki/SC2035) |
-| `eval`, or a command kept in a string | data becomes code; use an array or a function | [SC2294](https://www.shellcheck.net/wiki/SC2294) |
+| `eval`, or a command kept in a string | data becomes code; use an array or a function | [SC2294](https://www.shellcheck.net/wiki/SC2294), [SC2089](https://www.shellcheck.net/wiki/SC2089), [SC2090](https://www.shellcheck.net/wiki/SC2090) |
 
 ## Will it break on real input
 
@@ -32,7 +32,7 @@ Read in this order. The first group can lose data. ShellCheck codes link to its 
 | A function called in a condition that relies on `set -e` | [SC2310](https://www.shellcheck.net/wiki/SC2310), off by default |
 | `cmd1 "$(cmd2)"` where `cmd2` can fail | [SC2312](https://www.shellcheck.net/wiki/SC2312), off by default |
 | `! cmd` on its own line as a check | [SC2251](https://www.shellcheck.net/wiki/SC2251) |
-| `$?` tested after another command has run | [SC2181](https://www.shellcheck.net/wiki/SC2181) |
+| `$?` tested after another command has run | [SC2319](https://www.shellcheck.net/wiki/SC2319), [SC2320](https://www.shellcheck.net/wiki/SC2320) |
 | `trap "... $var"` in double quotes | [SC2064](https://www.shellcheck.net/wiki/SC2064) |
 
 ## Will it run elsewhere
