@@ -43,7 +43,7 @@ An almost empty body with a module script means the page is rendered in the brow
 ### 2. Fetch the entry script and list its chunks
 
 ```bash
-curl -sSL -o entry.js https://app.example.org/assets/index-B7PI925R.js
+curl -sSL -o entry.js https://app.example.org/assets/index-abc123.js
 grep -oE '[A-Za-z0-9_./-]+\.js' entry.js | sort -u
 ```
 
@@ -77,7 +77,7 @@ A map links the released code to its original files and can [include the origina
 
 ```bash
 tail -c 200 entry.js | grep -o 'sourceMappingURL=.*'
-curl -sSIL https://app.example.org/assets/index-B7PI925R.js | grep -i '^sourcemap:'
+curl -sSIL https://app.example.org/assets/index-abc123.js | grep -i '^sourcemap:'
 ```
 
 If a map is published, tell the owner, even when your task was something else. It may be deliberate. Some frameworks [turn browser maps off in production by default](https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps) because they reveal source.

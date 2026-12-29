@@ -141,7 +141,7 @@ Run the example's tests:
 TEST_SHELL=/bin/bash scripts/test-replace-in-files.sh
 ~~~
 
-They pass with macOS `/bin/bash` 3.2.57 and `/bin/sh`. The scripts have been checked against the ShellCheck wiki by reading, not by running ShellCheck, and have not been run on Linux.
+They pass with macOS `/bin/bash` 3.2.57 and `/bin/sh`, and with bash on Ubuntu. ShellCheck reports nothing.
 
 ## Worked example
 

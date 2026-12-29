@@ -53,7 +53,7 @@ tofu show -json change.tfplan \
            | "\(.change.actions | join("+")) \(.address)"'      # every destroy or replace
 ```
 
-- Read every `-/+` (replace) and `-` (destroy) line and explain each one in the review. The summary counts a replacement as one add and one destroy.
+- Read every `-/+` or `+/-` (replace) and `-` (destroy) line and explain each one in the review. The summary counts a replacement as one add and one destroy.
 - For a replacement, find the attribute that forces it. Often it is a name or location that did not need to change.
 - [Apply the saved plan](https://opentofu.org/docs/cli/commands/apply/), so that what runs is what was reviewed. Treat the plan file and the JSON output as sensitive, because [both can contain secrets in plain text](https://opentofu.org/docs/cli/commands/show/), and do not commit them.
 - With [`-detailed-exitcode`](https://opentofu.org/docs/cli/commands/plan/), 0 means no changes, 1 an error and 2 changes. This is useful for detecting drift on a schedule.
@@ -64,12 +64,13 @@ tofu show -json change.tfplan \
 ### Kubernetes
 
 ```bash
-kubectl kustomize overlays/staging > /tmp/staging.yaml      # render locally, then compare with the old render
+render=$(mktemp -d)                                         # private: the output can contain Secrets
+kubectl kustomize overlays/staging > "$render/staging.yaml" # render locally, then compare with the old render
 kubectl config current-context                              # confirm the cluster before the next command
 kubectl diff -k overlays/staging                            # exit 0 none, 1 differences, above 1 an error
 ```
 
-`kubectl diff` [compares with the live cluster](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/), so it needs credentials for it. Without them, compare the rendered output of the old and new versions.
+`kubectl diff` [compares with the live cluster](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/), so it needs credentials for it. Without them, compare the rendered output of the old and new versions. Delete the rendered files afterwards (`rm -r -- "$render"`).
 
 Check in the rendered output:
 

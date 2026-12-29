@@ -15,7 +15,8 @@ Options:
   --into DIRECTORY  where to put the skills (required)
   --only NAME       this skill only; can be given more than once
   --copy            copy the folders instead of linking them
-  --uninstall       remove the links that point to this repository
+  --uninstall       remove the links that point to this repository; do this
+                    before you move or delete the repository
   -n, --dry-run     show what would happen and change nothing
   -h, --help        show this text
 
@@ -55,11 +56,26 @@ case $into in
 esac
 
 if [ "${#names[@]}" -eq 0 ]; then
-  for dir in "$root"/skills/*/; do names+=("$(basename -- "$dir")"); done
+  if [ "$uninstall" = true ]; then
+    # Look at the links themselves, so that one to a skill which has since been
+    # renamed or removed is found too.
+    for link in "$into"/*; do
+      if [ -L "$link" ]; then
+        case $(readlink -- "$link") in "$root"/skills/*) names+=("${link##*/}") ;; esac
+      fi
+    done
+    if [ "${#names[@]}" -eq 0 ]; then
+      log "no links to this repository in $into"
+      exit 0
+    fi
+  else
+    for dir in "$root"/skills/*/; do names+=("$(basename -- "$dir")"); done
+  fi
 fi
 for name in "${names[@]}"; do
   case $name in '' | .* | */*) usage_error "not a skill name: $name" ;; esac
-  [ -f "$root/skills/$name/SKILL.md" ] || usage_error "no such skill: $name"
+  [ "$uninstall" = true ] || [ -f "$root/skills/$name/SKILL.md" ] ||
+    usage_error "no such skill: $name"
 done
 
 run() {

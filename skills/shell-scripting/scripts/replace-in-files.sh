@@ -66,6 +66,8 @@ trap 'on_signal TERM' TERM
 
 # Succeeds when the file has no NUL byte. sed is only safe on text.
 is_text() {
+  # Nothing here writes to the file: cmp only reads both sides.
+  # shellcheck disable=SC2094
   LC_ALL=C tr -d '\000' <"$1" | cmp -s - "$1"
 }
 
@@ -98,7 +100,7 @@ replace_in_file() {
   tmp_file=
 }
 
-from= to= name='*' directory=
+from='' to='' name='*' directory=''
 to_given=false apply=false yes=false
 
 while [ "$#" -gt 0 ]; do

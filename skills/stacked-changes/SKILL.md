@@ -156,7 +156,7 @@ git log --oneline isbn-field..isbn-lookup             # only layer 2
 git range-diff restack/isbn-field..restack/isbn-search origin/main..isbn-search
 ~~~
 
-[`git range-diff`](https://git-scm.com/docs/git-range-diff) pairs old and new commits. `=` means the change is the same. `!` means it differs, so read it. Then run the tests on each layer, not only the top: `git rebase --exec 'make test' origin/main isbn-search`.
+[`git range-diff`](https://git-scm.com/docs/git-range-diff) pairs old and new commits. `=` means the change is the same. `!` means it differs, so read it. Then run the tests on each layer, not only the top: `git rebase --keep-base --exec 'make test' origin/main isbn-search`. Keep `--keep-base`: without it, and if `main` has moved, this rewrites only the top branch and breaks the stack.
 
 If it went wrong: `git rebase --abort` during a rebase. Afterwards, `git switch isbn-search && git reset --hard restack/isbn-search`, and `git branch -f isbn-lookup restack/isbn-lookup` for the others. `reset --hard` drops uncommitted changes, so check `git status` first.
 

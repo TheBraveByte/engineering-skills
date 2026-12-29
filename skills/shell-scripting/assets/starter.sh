@@ -92,6 +92,8 @@ process_item() {
 
   [ -f "$file" ] || { log "not a file: $file"; return 1; }
   target=$into/${file##*/}
+  # mv would put the copy inside a directory of that name and report success.
+  [ ! -d "$target" ] || { log "is a directory: $target"; return 1; }
 
   # Check first and do nothing when it is already done. This is what makes a
   # second run safe.

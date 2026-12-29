@@ -94,8 +94,9 @@ ln -s "$work/outside" "$dir/link"
 check 'directory name starting with a dash' 0 "$?"
 check 'one output line per file' "$count" "$(grep -c '^changed' "$work/out")"
 found=$(find "$dir" -type f -exec grep -l new.example {} \; | grep -c .)
-[ "$found" -ge "$count" ]
-check 'all odd names changed' 0 "$?"
+enough=no
+if [ "$found" -ge "$count" ]; then enough=yes; fi
+check 'all odd names changed' yes "$enough"
 check 'dot is literal' oldXexample "$(cat "$dir/not-a-pattern")"
 check 'binary file skipped' 1 "$(grep -c 'NUL bytes' "$work/err")"
 check 'symbolic link target untouched' old.example "$(cat "$work/outside")"

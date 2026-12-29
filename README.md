@@ -31,11 +31,11 @@ If you use a tool that loads skills from a folder, link them into it:
 ./install.sh --uninstall --into <skills folder>   # remove only those links
 ```
 
-The installer never replaces something that is already there. Add `--copy` for copies instead of links. Copies are yours to edit, and `--uninstall` leaves them alone.
+The installer never replaces something that is already there. Add `--copy` for copies instead of links. Copies are yours to edit, and `--uninstall` leaves them alone. Links stop working when the repository moves, so uninstall before you move it and install again afterwards.
 
 ## What has been checked
 
-The scripts are tested with bash 3.2 on macOS and current bash on Linux. Some examples have not been run, such as commands that need a live cluster. Where that matters, the skill says so. Product versions change, so compare commands with the version you have.
+The scripts are tested with bash 3.2 on macOS and current bash on Linux. Some examples have not been run, such as commands that need a live cluster. Where that matters, the skill says so. The organisations, people and figures in worked examples are invented. Product versions change, so compare commands with the version you have.
 
 ## Contribute
 

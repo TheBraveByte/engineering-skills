@@ -84,7 +84,7 @@ A test that has never failed proves little, so confirm that a new test fails wit
 
 ## 7. Prepare the review
 
-Commit, push, open the review or change the issue's status only when you have been asked to, or when the project's agreed process gives you that step.
+Commit, push, open the review or change the issue's status only when the project's process gives you that step, or its owner has agreed.
 
 - Stage files by name, so that nothing unexpected gets in.
 - One logical change for each commit, in the project's message format.

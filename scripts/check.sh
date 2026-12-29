@@ -19,11 +19,13 @@ for dir in skills/*/; do
     problem "$file: the fields must be name, then description"
   [ "$(printf '%s\n' "$fields" | sed -n 's/^name: *//p')" = "$name" ] ||
     problem "$file: the name does not match its folder"
-  [[ $name =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] && [ "${#name}" -le 64 ] ||
+  if ! [[ $name =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || [ "${#name}" -gt 64 ]; then
     problem "$file: invalid name"
+  fi
   description=$(printf '%s\n' "$fields" | sed -n 's/^description: *//p')
-  [ "${#description}" -gt 2 ] && [ "${#description}" -le 1026 ] ||
+  if [ "${#description}" -le 2 ] || [ "${#description}" -gt 1026 ]; then
     problem "$file: the description must have 1 to 1024 characters"
+  fi
   [ "$(wc -l <"$file")" -le 300 ] || problem "$file: more than 300 lines"
   grep -qF "(../$file)" docs/skill-index.md || problem "$file: missing from docs/skill-index.md"
 done
@@ -58,7 +60,7 @@ if ! command -v shellcheck >/dev/null 2>&1; then
   fi
 fi
 
-for test in scripts/test-install.sh skills/shell-scripting/scripts/test-replace-in-files.sh; do
+for test in scripts/test-install.sh scripts/test-scripts.sh skills/shell-scripting/scripts/test-replace-in-files.sh; do
   if output=$(bash "$test" 2>&1); then
     printf 'ok    %s\n' "$test"
   else

@@ -1,15 +1,15 @@
 ---
 name: repository-sync
-description: "Bring one or several local Git repositories up to date without losing work, report which open pull requests can be merged, and clear out finished branches. Use for 'sync up', 'update all repos', 'which pull request can be merged', 'is my pull request ready' or 'clean up old branches'."
+description: "Bring one or several local Git repositories up to date without losing work, report which open pull requests can be merged, and clear out finished branches. Use when returning to a project after a break, before starting a change across several repositories, when deciding what to merge next, or when old branches have piled up."
 ---
 
 # Repository sync
 
-Two jobs that often go together: update local copies, and say what is ready to merge. Both are mostly reading. Merging, deleting and force pushing need a separate yes.
+Two jobs that often go together: update local copies, and say what is ready to merge. Both are mostly reading. Agree on merging, deleting and force pushing separately with the owner.
 
 ## Inputs
 
-The list of repositories, and whether you may delete branches. If no list is given, ask, or take the ones the request clearly refers to and say which you took.
+The list of repositories, and whether you may delete branches. If the list is unclear, settle it first, and name the repositories in the report.
 
 ## 1. Look before you update
 
@@ -60,7 +60,7 @@ result=$(git merge-tree --write-tree origin/main "$branch") &&
   echo "$branch adds nothing to main"
 ~~~
 
-- **Adds nothing:** safe to offer for deletion. `-D` is needed after a squash merge, so list the names and tips first.
+- **Adds nothing:** can be offered for deletion. A branch that was only just created, or whose work was reverted, also passes this test, so ask its owner. `-D` is needed after a squash merge, so list the names and tips first.
 - **Anything else:** keep it and look at the pull request. The test also says "keep" when `main` has since changed the same lines, which is the safe mistake.
 
 Delete only branches whose owner has agreed, and give the old tip (`git rev-parse --short`) in the report. `git branch <name> <tip>` brings one back.

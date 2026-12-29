@@ -1,6 +1,6 @@
 ---
 name: commits-and-pull-requests
-description: "Turn finished work into small commits with clear messages and a pull request that is easy to review: checking the diff, splitting changes, writing messages in the repository's style, describing evidence, and answering review comments. Pushes only when asked. Use for any request to commit, push, branch, open or tidy a pull request, or reply to review."
+description: "Turn finished work into small commits with clear messages and a pull request that is easy to review: checking the diff, splitting changes, writing messages in the repository's style, describing evidence, and answering review comments. Use when work is ready to commit, when a branch needs tidying before review, when opening a pull request, or when replying to review."
 ---
 
 # Commits and pull requests
@@ -26,8 +26,7 @@ If you are on the default branch, create a branch first.
 - First line: what the commit does, as an instruction, about 50 characters, no full stop. This is also what [Git's own guidance](https://git-scm.com/docs/git-commit#_discussion) suggests.
 - Use a prefix such as `fix:` or `feat(search):` only if the log does. Where a release tool reads messages, the prefix decides the version, so choose it with care ([Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)).
 - Add a body when the reason is not visible in the diff: the problem, why this solution, what you rejected. Leave out a list of files.
-- Add only trailers the repository asks for. Remove footers that a tool adds by itself.
-
+- Add only trailers the repository asks for.
 | Poor | Why | Better |
 |---|---|---|
 | `fix bug` | which one? | `Stop charging twice when checkout is retried` |
@@ -67,7 +66,7 @@ The rebase stops at the first commit that fails. Once reviewers have started, ad
 
 ## Push and open the pull request
 
-Push, open a pull request or merge only when you were asked to. Otherwise stop after the commits and report what is ready. If the team reviews changes before they are pushed, do that now (`code-review` is one way).
+Pushing, opening a pull request and merging affect other people. If the change belongs to someone else, or the team decides these steps together, stop after the commits and report what is ready. If the team reviews changes before they are pushed, do that now (`code-review` is one way).
 
 1. `git fetch origin`, then list what will be reviewed: `git log --oneline origin/main..HEAD`. Use two dots. For `git log`, three dots also list commits that are only on `main`.
 2. Read the same diff the reviewer gets: `git diff origin/main...HEAD`. Here three dots are right. They [compare with the point where the branch started](https://git-scm.com/docs/git-diff).
@@ -101,7 +100,7 @@ GitHub acts on `Closes #318` [only when the pull request targets the default bra
 
 ## Answer review comments
 
-Check each comment against the code before you change anything, whoever or whatever wrote it.
+Check each comment against the code before you change anything, whoever wrote it.
 
 - **Right:** fix it, reply with the commit.
 - **Wrong:** reply with the fact that shows it, for example the line or the test. Do not change correct code to end a discussion.

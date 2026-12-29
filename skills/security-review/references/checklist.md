@@ -2,6 +2,8 @@
 
 Work through the sections that the change touches. Identifiers such as v5.0.0-8.2.2 refer to the [OWASP Application Security Verification Standard 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en), and the version is included because numbers change between releases. For every item, write yes with the place in the code, no, or not applicable with a reason.
 
+The standard belongs to OWASP and is published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The checks here are written in our own words, cover only part of it, and are not endorsed by OWASP. Read the numbered requirement for the exact rule.
+
 ## Authorisation
 
 - [ ] Every operation checks that the caller holds the permission for that function (v5.0.0-8.2.1).

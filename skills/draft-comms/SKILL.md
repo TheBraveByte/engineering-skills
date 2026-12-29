@@ -1,11 +1,11 @@
 ---
 name: draft-comms
-description: "Draft messages to teammates, reviewers, leads, non-technical colleagues, customers or the public, ready to paste: replies in plain English, clear questions to senior people, status updates, review responses and short posts. Use for requests such as 'draft the reply', 'explain in plain English', 'what should I tell them' or 'write the post'."
+description: "Draft messages to teammates, reviewers, leads, non-technical colleagues, customers or the public, ready to paste: replies in plain English, clear questions to senior people, status updates, review responses and short posts. Use for replying to a thread, explaining a problem without jargon, reporting progress, or announcing something in public."
 ---
 
 # Drafting communications
 
-The output is a message the sender can paste with little or no editing. Produce the draft only, without a commentary on it. Do not send or post it: the sender decides when and whether it goes out.
+The result is a message that can be pasted with little or no editing. Keep notes about the draft out of the draft itself. When you write for somebody else, leave the sending to them: they decide when and whether it goes out.
 
 This covers messages, replies and short posts. A document that people will return to needs more planning than this.
 
@@ -17,7 +17,7 @@ Read the whole thread, not only the last message. Then settle:
 2. **What should happen next**: they answer, decide, act, or simply know.
 3. **Which facts you can support.** Check status, dates, numbers and causes against the source.
 
-If a fact is missing, put a marked gap in the draft, such as "[date the fix goes out]", and tell the sender about it in one line. Never fill a gap with something plausible, and never commit the sender to a date, refund or piece of work they have not agreed to. If the missing fact changes the whole message, ask first.
+If a fact is missing, put a marked gap in the draft, such as "[date the fix goes out]", and point it out to the sender in one line. Never fill a gap with something plausible, and never commit the sender to a date, refund or piece of work they have not agreed to. If the missing fact changes the whole message, ask first.
 
 ## Match the reader
 

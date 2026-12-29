@@ -1,13 +1,13 @@
 ---
 name: release
-description: "Publish a version the way the repository's tooling expects: release-please, semantic-release, changesets, goreleaser, or a hand-kept changelog. Covers which commits cause which version bump, why a release did not appear, fixing a wrong commit type, and recovering from a bad release. Use for 'cut a release', 'why didn't it release', version bumps, changelog entries or choosing a commit type."
+description: "Publish a version the way the repository's tooling expects: release-please, semantic-release, changesets, goreleaser, or a hand-kept changelog. Covers which commits cause which version bump, why a release did not appear, fixing a wrong commit type, and recovering from a bad release. Use when preparing a release, when an expected release did not appear, when choosing a commit type, or when writing a changelog."
 ---
 
 # Releases
 
 Most release mistakes come from doing by hand what a tool also does, or from assuming that all tools read commits the same way. Find out who owns the version before you change anything.
 
-Merging a release pull request, pushing a tag and publishing a package are visible to other people and hard to undo. Do them only when asked to.
+Merging a release pull request, pushing a tag and publishing a package are visible to other people and hard to undo. Get the agreement of whoever is responsible for releases first.
 
 ## 1. Find the owner of the version
 
