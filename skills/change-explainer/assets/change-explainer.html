@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  Change explainer template.
+  1. Replace every {{...}} marker, including the one in <title>.
+  2. Repeat or delete table rows and list items as needed. Keep every section.
+  3. Delete these comments before sharing.
+  The file has no scripts and makes no network requests.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Change in a few words}}: decision by {{date}}</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #ffffff;
+    --text: #1d2329;
+    --quiet: #4d5864;
+    --line: #7b8794;
+    --panel: #eef3f6;
+    --edge: #14566b;
+    --link: #0b4f8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #14181c;
+      --text: #e8ecef;
+      --quiet: #b3bdc7;
+      --line: #7f8b97;
+      --panel: #1f272d;
+      --edge: #7cc4d9;
+      --link: #9cc9f5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 2rem; }
+  footer { padding-top: 1rem; padding-bottom: 2.5rem; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .5rem; }
+  h2 { font-size: 1.25rem; line-height: 1.3; margin: 2rem 0 .5rem; }
+  p, ul { margin: .5rem 0; }
+  ul { padding-left: 1.25rem; }
+  .quiet { color: var(--quiet); }
+  .decision {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border-left: .375rem solid var(--edge);
+  }
+  .decision h2 { margin-top: 0; }
+  .question { font-size: 1.1875rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+  caption { text-align: left; color: var(--quiet); padding-bottom: .375rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .625rem; border: 1px solid var(--line); }
+  thead th { background: var(--panel); }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--edge); outline-offset: 2px; }
+  .skip { position: absolute; left: -999rem; }
+  .skip:focus { left: 1rem; top: 1rem; padding: .5rem .75rem; background: var(--page); }
+
+  /* On narrow screens each table row becomes a labelled block, so nothing scrolls sideways.
+     The role attributes on the tables keep their meaning for screen readers when display changes. */
+  @media (max-width: 36rem) {
+    table, caption, tbody, tr, tbody th, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { border: 1px solid var(--line); margin-bottom: .75rem; }
+    th, td { border: 0; }
+    tbody th { background: var(--panel); }
+    td::before { content: attr(data-label) ": "; font-weight: 600; }
+  }
+  @media print {
+    :root { --page: #ffffff; --text: #000000; --quiet: #333333; --panel: #ffffff; --edge: #000000; --link: #000000; --line: #666666; }
+    body { font-size: 10.5pt; }
+    header, main, footer { max-width: none; padding-left: 0; padding-right: 0; }
+    h2 { margin-top: 1rem; break-after: avoid; }
+    tr, .decision { break-inside: avoid; }
+    thead, caption { break-after: avoid; }
+    .skip { display: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the decision</a>
+
+<header>
+  <h1>{{What will be different, in words the reader uses}}</h1>
+  <p class="quiet">Prepared by {{name and role}} on {{date}} for {{who decides}}. Describes version {{version or build}}.</p>
+</header>
+
+<main id="content" tabindex="-1">
+  <section class="decision" aria-labelledby="decision">
+    <h2 id="decision">Decision needed by {{date}}</h2>
+    <p class="question">{{Should we ... on ... for ...?}}</p>
+    <p><strong>We recommend:</strong> {{ship, hold, or ship with conditions}}, because {{main reason}}.</p>
+    <p><strong>We would change our mind if:</strong> {{the finding that would reverse this}}.</p>
+    <p><strong>If we wait:</strong> {{what continues to happen, and to whom}}.</p>
+  </section>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem">The problem today</h2>
+    <p>{{What goes wrong, from the point of view of the person it happens to.}}</p>
+    <p>{{How often: count, out of how many, over what period. Source.}}</p>
+  </section>
+
+  <section aria-labelledby="affected">
+    <h2 id="affected">Who is affected</h2>
+    <ul>
+      <li><strong>{{Group}}:</strong> {{how many, and what changes for them}}</li>
+      <li><strong>Not affected:</strong> {{groups a reader might wonder about}}</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="before-after">
+    <h2 id="before-after">Before and after</h2>
+    <table role="table">
+      <caption>What people see or do</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Situation</th><th role="columnheader" scope="col">Before</th><th role="columnheader" scope="col">After</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">{{Situation}}</th>
+          <td role="cell" data-label="Before">{{What happens now}}</td>
+          <td role="cell" data-label="After">{{What will happen}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">How we know it works</h2>
+    <!-- Status is one of: Tested, Observed in use, Expected, Not tested. Keep the word; do not replace it with a colour or icon. -->
+    <table role="table">
+      <caption>What was checked, and what was not</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Claim</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">What we did and found</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">{{Claim}}</th>
+          <td role="cell" data-label="Status">Tested</td>
+          <td role="cell" data-label="What we did and found">{{Method, amount, result, date, link to the record}}</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row">{{Something a reader would assume was checked}}</th>
+          <td role="cell" data-label="Status">Not tested</td>
+          <td role="cell" data-label="What we did and found">{{Why not, and what that leaves open}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="risk">
+    <h2 id="risk">What could go wrong</h2>
+    <table role="table">
+      <caption>Main risks</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Risk</th><th role="columnheader" scope="col">Effect and likelihood</th><th role="columnheader" scope="col">How we would notice</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">{{What might happen}}</th>
+          <td role="cell" data-label="Effect and likelihood">{{Who is harmed and how badly. How likely, and the basis, or "no basis for an estimate"}}</td>
+          <td role="cell" data-label="How we would notice">{{Alert, check or report, and who sees it}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="rollback">
+    <h2 id="rollback">How we would undo it</h2>
+    <ul>
+      <li><strong>Who and how:</strong> {{role, and the action in one sentence}}</li>
+      <li><strong>Time to undo:</strong> {{duration, and whether it was rehearsed or is an estimate}}</li>
+      <li><strong>What cannot be undone:</strong> {{messages sent, money moved, records changed, or "nothing, because ..."}}</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">What this does not do</h2>
+    <ul>
+      <li>{{A nearby problem that will still exist}}</li>
+      <li>{{A group, place or case that is not covered}}</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="unknown">
+    <h2 id="unknown">What we do not know yet</h2>
+    <ul>
+      <li>{{Open question, who will answer it, and by when}}</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="quiet">Questions: {{name and contact}}. Technical detail: <a href="{{address of the technical record}}">{{title of the technical record}}</a>.</p>
+</footer>
+</body>
+</html>
