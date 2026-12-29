@@ -13,6 +13,7 @@ Link every skill into DIRECTORY, which is created if it is missing.
 
 Options:
   --into DIRECTORY  where to put the skills (required)
+  --domain NAME     only the skills in this folder, such as design; repeatable
   --only NAME       this skill only; can be given more than once
   --copy            copy the folders instead of linking them
   --uninstall       remove the links that point to this repository; do this
@@ -32,12 +33,13 @@ usage_error() { log "error: $*"; log "run with --help for usage"; exit 2; }
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 into='' copy=false uninstall=false dry_run=false
-names=()
+names=() domains=()
 
 while [ "$#" -gt 0 ]; do
   case $1 in
     --into) [ "$#" -ge 2 ] || usage_error "--into needs a value"; into=$2; shift 2 ;;
     --only) [ "$#" -ge 2 ] || usage_error "--only needs a value"; names+=("$2"); shift 2 ;;
+    --domain) [ "$#" -ge 2 ] || usage_error "--domain needs a value"; domains+=("$2"); shift 2 ;;
     --copy) copy=true; shift ;;
     --uninstall) uninstall=true; shift ;;
     -n | --dry-run) dry_run=true; shift ;;
@@ -50,31 +52,59 @@ done
 if [ "$copy" = true ] && [ "$uninstall" = true ]; then
   usage_error "--copy and --uninstall cannot be combined"
 fi
+# Prints the folder of a skill, as domain/name, or fails.
+find_skill() {
+  local file
+  for file in "$root"/*/"$1"/SKILL.md; do
+    [ -f "$file" ] || return 1
+    file=${file#"$root"/}
+    printf '%s\n' "${file%/SKILL.md}"
+    return 0
+  done
+}
+# True when a link points into this repository, wherever the skill was then.
+points_here() {
+  [ -L "$1" ] || return 1
+  case $(readlink -- "$1") in "$root"/*) return 0 ;; *) return 1 ;; esac
+}
+
 case $into in
   /*) ;;
   *) into=./$into ;; # a leading dash is then not read as an option
 esac
 
+if [ "${#domains[@]}" -gt 0 ]; then
+  for domain in "${domains[@]}"; do
+    case $domain in '' | .* | */*) usage_error "not a domain name: $domain" ;; esac
+    found=false
+    for file in "$root/$domain"/*/SKILL.md; do
+      [ -f "$file" ] || continue
+      names+=("$(basename -- "$(dirname -- "$file")")")
+      found=true
+    done
+    [ "$found" = true ] || usage_error "no such domain: $domain"
+  done
+fi
 if [ "${#names[@]}" -eq 0 ]; then
   if [ "$uninstall" = true ]; then
     # Look at the links themselves, so that one to a skill which has since been
     # renamed or removed is found too.
     for link in "$into"/*; do
-      if [ -L "$link" ]; then
-        case $(readlink -- "$link") in "$root"/skills/*) names+=("${link##*/}") ;; esac
-      fi
+      if points_here "$link"; then names+=("${link##*/}"); fi
     done
     if [ "${#names[@]}" -eq 0 ]; then
       log "no links to this repository in $into"
       exit 0
     fi
   else
-    for dir in "$root"/skills/*/; do names+=("$(basename -- "$dir")"); done
+    for file in "$root"/*/*/SKILL.md; do
+      names+=("$(basename -- "$(dirname -- "$file")")")
+    done
   fi
 fi
 for name in "${names[@]}"; do
   case $name in '' | .* | */*) usage_error "not a skill name: $name" ;; esac
-  [ "$uninstall" = true ] || [ -f "$root/skills/$name/SKILL.md" ] ||
+  [ "$uninstall" = true ] || find_skill "$name" >/dev/null ||
     usage_error "no such skill: $name"
 done
 
@@ -94,20 +124,26 @@ fi
 
 done_count=0 skipped=0
 for name in "${names[@]}"; do
-  source=$root/skills/$name
   target=$into/$name
-  ours=false
-  if [ -L "$target" ] && [ "$(readlink -- "$target")" = "$source" ]; then ours=true; fi
 
   if [ "$uninstall" = true ]; then
-    [ "$ours" = true ] || continue
+    points_here "$target" || continue
     run rm -- "$target"
-  elif [ "$ours" = true ]; then
+    done_count=$((done_count + 1))
+    continue
+  fi
+
+  source=$root/$(find_skill "$name")
+  if points_here "$target"; then
     if [ "$copy" = true ]; then
       log "skipped, already a link: $target (run --uninstall first)"
       skipped=$((skipped + 1))
+      continue
     fi
-    continue
+    [ "$(readlink -- "$target")" != "$source" ] || continue
+    # The skill has moved within this repository since it was linked.
+    run rm -- "$target"
+    run ln -s -- "$source" "$target"
   elif [ -e "$target" ] || [ -L "$target" ]; then
     log "skipped, already exists: $target"
     skipped=$((skipped + 1))

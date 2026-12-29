@@ -8,7 +8,7 @@
 ## What a skill looks like
 
 ```text
-skills/<name>/
+<domain>/<name>/
   SKILL.md       required, at most 300 lines
   references/    detail that only some readers need
   assets/        templates to copy
@@ -24,7 +24,7 @@ description: "What it does and when to use it, in at most 1024 characters."
 ---
 ```
 
-The name matches the folder and uses lowercase letters, digits and single hyphens.
+Put the skill in the domain where a reader would look first. If none fits, suggest one in the issue. The name is unique across all domains, matches the folder and uses lowercase letters, digits and single hyphens.
 
 ## How to write one
 

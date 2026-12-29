@@ -1,20 +1,33 @@
-# engineering-skills
+# skills
 
-A collection of 39 written methods, called skills, for software engineering, design and technical writing. Each one explains when to use it, the steps, the reasons behind them, a worked example, common failures and how to check the result.
+A collection of 42 written methods, called skills, for software engineering, design and writing, sorted by domain. Each one explains when to use it, the steps, the reasons behind them, a worked example, common failures and how to check the result.
 
 Claims are linked to their sources, and the skills say where the evidence is weak.
 
+## Domains
+
+| Folder | What it covers | Skills |
+|---|---|---|
+| [planning](planning) | Decide what to build and how | 7 |
+| [engineering](engineering) | Write, simplify and repair code | 5 |
+| [quality](quality) | Test and review | 7 |
+| [platform](platform) | Data, interfaces and operations | 5 |
+| [design](design) | Interfaces, identity and the web | 8 |
+| [writing](writing) | Explain things to people | 6 |
+| [delivery](delivery) | Commit, combine and release | 4 |
+
 ## Find a skill
 
-The [skill index](docs/skill-index.md) lists all of them by task. Good places to start:
+The [skill index](docs/skill-index.md) lists all of them. Good places to start:
 
 | You want to | Read |
 |---|---|
-| Agree on an approach before writing code | [plan-first](skills/plan-first/SKILL.md) |
-| Find out why something is broken | [debugging](skills/debugging/SKILL.md) |
-| Review a change | [code-review](skills/code-review/SKILL.md) |
-| Write a script that fails safely | [shell-scripting](skills/shell-scripting/SKILL.md) |
-| Write a resume | [resume-writing](skills/resume-writing/SKILL.md) |
+| Agree on an approach before writing code | [plan-first](planning/plan-first/SKILL.md) |
+| Find out why something is broken | [debugging](engineering/debugging/SKILL.md) |
+| Review a change | [code-review](quality/code-review/SKILL.md) |
+| Write a script that fails safely | [shell-scripting](engineering/shell-scripting/SKILL.md) |
+| Run a design project | [creative-studio](design/creative-studio/SKILL.md) |
+| Write a resume | [resume-writing](writing/resume-writing/SKILL.md) |
 
 [How the skills fit together](docs/workflow.md) follows one change from request to release.
 
@@ -27,6 +40,7 @@ If you use a tool that loads skills from a folder, link them into it:
 ```bash
 ./install.sh --dry-run --into <skills folder>     # show what would happen
 ./install.sh --into <skills folder>               # link every skill
+./install.sh --domain design --into <skills folder>
 ./install.sh --only debugging --into <skills folder>
 ./install.sh --uninstall --into <skills folder>   # remove only those links
 ```

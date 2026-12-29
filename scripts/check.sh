@@ -9,9 +9,13 @@ problem() { printf 'FAIL  %s\n' "$*"; failed=1; }
 
 # Skills: required fields, name, length, and a place in the index.
 skills=0
-for dir in skills/*/; do
+seen=' '
+for dir in */*/; do
+  case $dir in docs/* | scripts/*) continue ;; esac
   name=$(basename -- "$dir")
-  file=skills/$name/SKILL.md
+  file=${dir}SKILL.md
+  case $seen in *" $name "*) problem "$dir: another skill has this name" ;; esac
+  seen="$seen$name "
   skills=$((skills + 1))
   if [ ! -f "$file" ]; then problem "$dir has no SKILL.md"; continue; fi
   fields=$(awk 'NR == 1 { if ($0 != "---") exit; next } /^---$/ { exit } { print }' "$file")
@@ -60,7 +64,7 @@ if ! command -v shellcheck >/dev/null 2>&1; then
   fi
 fi
 
-for test in scripts/test-install.sh scripts/test-scripts.sh skills/shell-scripting/scripts/test-replace-in-files.sh; do
+for test in scripts/test-install.sh scripts/test-scripts.sh engineering/shell-scripting/scripts/test-replace-in-files.sh; do
   if output=$(bash "$test" 2>&1); then
     printf 'ok    %s\n' "$test"
   else

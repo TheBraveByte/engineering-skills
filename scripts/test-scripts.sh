@@ -3,7 +3,7 @@
 # and never contacts a network: gh is replaced by a stand-in.
 set -uo pipefail
 
-skills=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../skills" && pwd -P)
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 shell=${TEST_SHELL:-bash}
 work=$(mktemp -d "${TMPDIR:-/tmp}/test-scripts.XXXXXX") || exit 1
 trap 'rm -rf -- "$work"' EXIT
@@ -23,7 +23,7 @@ run() { # sets status and output
 }
 
 printf '%s\n' '-- starter.sh'
-starter=$skills/shell-scripting/assets/starter.sh
+starter=$root/engineering/shell-scripting/assets/starter.sh
 mkdir "$work/into"
 printf 'hello\n' >"$work/a file"
 run "$starter" --dry-run --into "$work/into" "$work/a file"
@@ -42,7 +42,7 @@ run "$starter" --into "$work/missing" "$work/a file"
 check 'missing target is wrong usage' 2 "$status"
 
 printf '%s\n' '-- repeat.sh'
-repeat=$skills/debugging/scripts/repeat.sh
+repeat=$root/engineering/debugging/scripts/repeat.sh
 run "$repeat" -n 3 -- true
 check 'all passing' 0 "$status"
 run "$repeat" -n 3 -x -o "$work/first" -- sh -c 'echo broken; exit 7'
@@ -52,7 +52,7 @@ run "$repeat" -n 0 -- true
 check 'zero runs is wrong usage' 2 "$status"
 
 printf '%s\n' '-- change-scope.sh'
-scope=$skills/code-review/scripts/change-scope.sh
+scope=$root/quality/code-review/scripts/change-scope.sh
 repo=$work/repo
 git init -q "$repo"
 git -C "$repo" config user.name Test
@@ -74,7 +74,7 @@ run "$scope" -C "$repo" no-such-commit
 check 'unknown commit fails' 1 "$status"
 
 printf '%s\n' '-- wait-for-checks.sh'
-wait_for=$skills/review-feedback/scripts/wait-for-checks.sh
+wait_for=$root/quality/review-feedback/scripts/wait-for-checks.sh
 mkdir "$work/bin"
 with_gh() { # body of the stand-in, then arguments
   printf '#!/bin/sh\n%s\n' "$1" >"$work/bin/gh"
