@@ -4,6 +4,8 @@
 
 A collection of 42 written methods, called skills, for software engineering, design and writing, sorted by domain. Each one explains when to use it, the steps and the reasons behind them. Most include a worked example, common failures and a way to check the result.
 
+I use them with coding agents. The agents plan, draft and check each other's work. I approve the plan, read the diff and decide what ships. The skills are plain Markdown, so people can follow them too.
+
 Claims are linked to their sources, and the skills say where the evidence is weak.
 
 ## Domains
